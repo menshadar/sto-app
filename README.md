@@ -1,9 +1,7 @@
-# AUTOSERVICE PRO — веб-застосунок підтримки роботи СТО
-
-Курсова робота (КПІ ім. Ігоря Сікорського, ФІОТ, кафедра ІПІ). Реалізація за технічним завданням та розділами 1–3 пояснювальної записки.
+# AUTOSERVICE PRO - веб-застосунок підтримки роботи СТО
 
 **Стек:** JavaScript (ES2020+) · Node.js + Express · PostgreSQL · React (Vite) · JWT · Gmail API (Email) · pdfkit (PDF-рахунки).
-**Архітектура:** клієнт-серверна (REST API, HTTPS/JSON); backend — багатошарова за доменним принципом `controller → service → repository` (C4 рівень 3): `users`, `booking`, `orders`, `warehouse`.
+**Архітектура:** клієнт-серверна (REST API, HTTPS/JSON); backend - багатошарова за доменним принципом `controller - service - repository` (C4 рівень 3): `users`, `booking`, `orders`, `warehouse`.
 
 ## Швидкий старт
 
@@ -38,7 +36,7 @@ npm run dev                 # http://localhost:5173
 
 Демо-дані містять майбутні записи (без замовлення), скасований і гостьовий записи, замовлення в усіх статусах, запити на склад (очікують / підтверджені / відхилені). Дати рахуються від поточного дня.
 
-**Email (Gmail API).** Без налаштованих `GMAIL_*` у `backend/.env` листи (підтвердження запису, скидання пароля, «авто готове») виводяться в консоль бекенду. Інструкція з налаштування — у `docs/MATERIALS.md`.
+**Email (Gmail API).** Без налаштованих `GMAIL_*` у `backend/.env` листи (підтвердження запису, скидання пароля, «авто готове») виводяться в консоль бекенду та приходять на існуючу пошту.
 
 ## Тести
 
@@ -48,7 +46,7 @@ npm run test:unit    # алгоритм слотів (без БД)
 npm run test:fresh   # перестворює БД, наповнює її й запускає всі тести
 ```
 
-Наскрізний тест проходить увесь процес: реєстрація → запис → конфлікт слотів (6 одночасних запитів) → замовлення → майстер → склад → PDF-рахунок → оплата.
+Наскрізний тест проходить увесь процес: реєстрація → запис → конфлікт слотів (6 одночасних запитів) -> замовлення -> майстер -> склад -> PDF-рахунок -> оплата.
 
 ## Структура
 
@@ -61,7 +59,6 @@ backend/
   src/services/               email (Gmail API), invoice (PDF)
   tests/                      slots.test.js, api.e2e.test.js
 frontend/src/pages/           Login, Register, PasswordReset, Services, Booking, Account, Admin, Mechanic, Warehouse
-docs/MATERIALS.md             матеріали для розділів 3.3–5 пояснювальної записки
 ```
 
 ## REST-маршрути (`/api`)
@@ -75,4 +72,4 @@ docs/MATERIALS.md             матеріали для розділів 3.3–5
 | orders | `POST /orders` · `GET /orders · assigned · my · mechanics?orderId · :id · :id/invoice` · `PATCH :id/assign · status · work-description` · `POST :id/close` |
 | warehouse | `GET/POST /warehouse/parts` · `PUT/DELETE parts/:id` · `POST parts/:id/receive` · `GET/POST /warehouse/requests` · `POST requests/:id/approve · reject` |
 
-Поля відповідей API — `snake_case`, тіл запитів — `camelCase`.
+Поля відповідей API - `snake_case`, тіл запитів - `camelCase`.
